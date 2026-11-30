@@ -20,7 +20,7 @@ Optional (for Docker mode):
 The fastest way to get everything running:
 
 ```bash
-git clone https://github.com/sovereign-child/pBTC.git
+git clone https://github.com/sovereign-child/plsBTC.git
 cd plsBTC
 
 # Install dependencies
@@ -50,7 +50,7 @@ Once running:
 ## Quick Start — Docker (one command)
 
 ```bash
-git clone https://github.com/sovereign-child/pBTC.git
+git clone https://github.com/sovereign-child/plsBTC.git
 cd plsBTC
 cp .env.testnet.example .env.testnet
 docker compose -f docker-compose.testnet.yml up --build
@@ -219,4 +219,4 @@ plsBTC/
 - Connect MetaMask to Pulsechain Testnet (Chain ID 943, RPC: https://rpc.v4.testnet.pulsechain.com)
 - Try the portal's deposit/redeem UI
 - Check the Grafana dashboards for real-time metrics
-- Report issues at https://github.com/sovereign-child/pBTC/issues
+- Report issues at https://github.com/sovereign-child/plsBTC/issues
