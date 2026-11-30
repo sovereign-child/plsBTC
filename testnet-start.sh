@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ########################################################################
-# pBTC Testnet — One-Click Start
+# plsBTC Testnet — One-Click Start
 #
 # Usage:
 #   bash testnet-start.sh          # portal + API + guardian (mock mode)
@@ -26,7 +26,7 @@ NC='\033[0m'
 banner() {
   echo ""
   echo -e "${CYAN}${BOLD}╔══════════════════════════════════════════════╗${NC}"
-  echo -e "${CYAN}${BOLD}║          pBTC Testnet Quick Start            ║${NC}"
+  echo -e "${CYAN}${BOLD}║          plsBTC Testnet Quick Start            ║${NC}"
   echo -e "${CYAN}${BOLD}╚══════════════════════════════════════════════╝${NC}"
   echo ""
 }
@@ -57,7 +57,7 @@ create_env() {
 }
 
 stop_stack() {
-  echo "Stopping pBTC testnet stack..."
+  echo "Stopping plsBTC testnet stack..."
   docker compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" --profile full down --remove-orphans
   echo -e "${GREEN}Stopped.${NC}"
   exit 0
@@ -82,7 +82,7 @@ start_stack() {
   docker compose -f "$use_file" --env-file "$ENV_FILE" $profile_flag up $build_flag -d
 
   echo ""
-  echo -e "${GREEN}${BOLD}pBTC Testnet is running!${NC}"
+  echo -e "${GREEN}${BOLD}plsBTC Testnet is running!${NC}"
   echo ""
   echo -e "  Portal:          ${CYAN}http://localhost:${PORTAL_PORT:-8080}${NC}"
   echo -e "  Bridge API:      ${CYAN}http://localhost:${BRIDGE_API_PORT:-3007}/health${NC}"

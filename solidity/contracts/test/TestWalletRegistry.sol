@@ -24,16 +24,16 @@ interface IBridgeEcdsaWalletCallback {
 ///         this asynchronously after distributed key generation.
 ///
 ///         TESTNET ONLY — single-key interim custody. The wallet is backed by a
-///         real, well-known, signer-held keypair (so the pBTC test-signer can
+///         real, well-known, signer-held keypair (so the plsBTC test-signer can
 ///         actually sign BTC sweeps/redemptions), NOT a distributed threshold
 ///         group. Never use with value; mainnet custody is the keep-core network.
 contract TestWalletRegistry is EcdsaWalletRegistry {
     mapping(bytes32 => bytes) internal _walletKeys;
     uint256 private _walletCounter;
 
-    // The pBTC test-signer's wallet public key — a REAL secp256k1 point whose
+    // The plsBTC test-signer's wallet public key — a REAL secp256k1 point whose
     // private key the signer holds, so it can actually sign BTC sweeps (test
-    // milestone M1, see docs/pbtc-test-signer-spec.md). Coordinates of the pubkey
+    // milestone M1, see docs/plsbtc-test-signer-spec.md). Coordinates of the pubkey
     // for the well-known TESTNET-ONLY private key
     //   0x1111111111111111111111111111111111111111111111111111111111111111
     // Publicly known on purpose (nothing-up-my-sleeve, no value on testnet). The

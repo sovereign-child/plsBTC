@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ─── pBTC Bridge Simulation ─────────────────────────────────────────────
+// ─── plsBTC Bridge Simulation ─────────────────────────────────────────────
 //
 // Walks through the full deposit + redemption lifecycle against
 // the bridge API (mock or upstream). Simulates exactly what a real
@@ -82,7 +82,7 @@ async function pollUntil(path, targetStatuses, label) {
 
 async function main() {
   console.log(`\n╔${"═".repeat(58)}╗`)
-  console.log(`║       pBTC Bridge Simulation                             ║`)
+  console.log(`║       plsBTC Bridge Simulation                             ║`)
   console.log(`╚${"═".repeat(58)}╝`)
   console.log(`\n  API:       ${API_BASE}`)
   console.log(`  Mode:      ${FAST_MODE ? "fast (contract check only)" : "full (waits for lifecycle)"}`)
@@ -140,8 +140,8 @@ async function main() {
     results.push({ step: "Guardian Status", pass: false })
   }
 
-  // ── Step 4: Initiate Deposit (BTC → pBTC) ─────────────────────────
-  step(4, "Initiate Deposit (BTC → pBTC)")
+  // ── Step 4: Initiate Deposit (BTC → plsBTC) ─────────────────────────
+  step(4, "Initiate Deposit (BTC → plsBTC)")
   let depositId = null
   try {
     const { status, body } = await api("POST", "/deposits/init", {
@@ -181,8 +181,8 @@ async function main() {
     }
   }
 
-  // ── Step 6: Initiate Redemption (pBTC → BTC) ──────────────────────
-  step(6, "Initiate Redemption (pBTC → BTC)")
+  // ── Step 6: Initiate Redemption (plsBTC → BTC) ──────────────────────
+  step(6, "Initiate Redemption (plsBTC → BTC)")
   let redemptionId = null
   try {
     const { status, body } = await api("POST", "/redemptions/init", {
@@ -194,7 +194,7 @@ async function main() {
     console.log(`  HTTP ${status}`)
     console.log(`  Redemption ID: ${body.redemptionId}`)
     console.log(`  Init TX: ${body.txHash}`)
-    console.log(`\n  *** pBTC burned on Pulsechain, waiting for BTC release ***`)
+    console.log(`\n  *** plsBTC burned on Pulsechain, waiting for BTC release ***`)
     results.push({ step: "Redemption Init", pass: status === 201 && !!body.redemptionId })
   } catch (e) {
     console.error(`  FAILED: ${e.message}`)
@@ -240,9 +240,9 @@ async function main() {
   try {
     const res = await fetch(`${API_BASE.replace(/\/$/, "")}/metrics`, { signal: AbortSignal.timeout(5000) })
     const text = await res.text()
-    const hasCounters = text.includes("pbtc_bridge_requests_total")
-    const hasGuardians = text.includes("pbtc_guardians_active")
-    const hasHistograms = text.includes("pbtc_bridge_request_duration_ms")
+    const hasCounters = text.includes("plsbtc_bridge_requests_total")
+    const hasGuardians = text.includes("plsbtc_guardians_active")
+    const hasHistograms = text.includes("plsbtc_bridge_request_duration_ms")
     console.log(`  Prometheus format: ${res.status === 200 ? "YES" : "NO"}`)
     console.log(`  Request counters: ${hasCounters}`)
     console.log(`  Guardian gauges: ${hasGuardians}`)

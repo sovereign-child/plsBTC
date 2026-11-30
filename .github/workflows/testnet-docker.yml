@@ -4,16 +4,16 @@ on:
   push:
     branches: [main]
     paths:
-      - "apps/pbtc-bridge-api/**"
-      - "apps/pbtc-portal/**"
+      - "apps/plsbtc-bridge-api/**"
+      - "apps/plsbtc-portal/**"
       - "monitoring/**"
       - "docker-compose.testnet.yml"
       - "docker-compose.testnet.prebuilt.yml"
       - ".github/workflows/testnet-docker.yml"
   pull_request:
     paths:
-      - "apps/pbtc-bridge-api/**"
-      - "apps/pbtc-portal/**"
+      - "apps/plsbtc-bridge-api/**"
+      - "apps/plsbtc-portal/**"
       - "monitoring/**"
       - "docker-compose.testnet.yml"
       - "docker-compose.testnet.prebuilt.yml"
@@ -47,11 +47,11 @@ jobs:
       - name: Build (and push on main)
         uses: docker/build-push-action@v6
         with:
-          context: ./apps/pbtc-bridge-api
+          context: ./apps/plsbtc-bridge-api
           push: ${{ github.event_name == 'push' }}
           tags: |
-            ${{ env.REGISTRY }}/${{ env.REPO_OWNER }}/pbtc-bridge-api:testnet
-            ${{ env.REGISTRY }}/${{ env.REPO_OWNER }}/pbtc-bridge-api:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.REPO_OWNER }}/plsbtc-bridge-api:testnet
+            ${{ env.REGISTRY }}/${{ env.REPO_OWNER }}/plsbtc-bridge-api:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -78,11 +78,11 @@ jobs:
       - name: Build (and push on main)
         uses: docker/build-push-action@v6
         with:
-          context: ./apps/pbtc-portal
+          context: ./apps/plsbtc-portal
           push: ${{ github.event_name == 'push' }}
           tags: |
-            ${{ env.REGISTRY }}/${{ env.REPO_OWNER }}/pbtc-portal:testnet
-            ${{ env.REGISTRY }}/${{ env.REPO_OWNER }}/pbtc-portal:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ env.REPO_OWNER }}/plsbtc-portal:testnet
+            ${{ env.REGISTRY }}/${{ env.REPO_OWNER }}/plsbtc-portal:${{ github.sha }}
           build-args: |
             VITE_PULSECHAIN_CHAIN_ID=943
             VITE_PULSECHAIN_RPC_URL=https://rpc.v4.testnet.pulsechain.com

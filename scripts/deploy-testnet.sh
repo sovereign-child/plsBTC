@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# ─── pBTC Testnet Contract Deployment ────────────────────────────────
+# ─── plsBTC Testnet Contract Deployment ────────────────────────────────
 #
-# Deploys the full pBTC (tBTC v2) contract suite to Pulsechain Testnet.
+# Deploys the full plsBTC (tBTC v2) contract suite to Pulsechain Testnet.
 #
 # Prerequisites:
 #   1. Fund a deployer wallet with testnet PLS (tPLS faucet)
@@ -18,7 +18,7 @@
 #   - TestReimbursementPool (stub)
 #   - TestWalletRegistry (stub)
 #   - LightRelay (Bitcoin SPV relay)
-#   - TBTC (pBTC token — the ERC-20 on Pulsechain)
+#   - TBTC (plsBTC token — the ERC-20 on Pulsechain)
 #   - VendingMachine (v1→v2 migration — uses stub v1 token)
 #   - Bank (balance ledger)
 #   - Bridge (core deposit/redemption logic, proxy)
@@ -39,7 +39,7 @@ NC='\033[0m'
 
 echo ""
 echo "╔══════════════════════════════════════════════════════════════╗"
-echo "║         pBTC Testnet Contract Deployment                    ║"
+echo "║         plsBTC Testnet Contract Deployment                    ║"
 echo "╚══════════════════════════════════════════════════════════════╝"
 echo ""
 
@@ -90,7 +90,7 @@ echo ""
 echo -e "${GREEN}Starting deployment to pulsechainTestnet...${NC}"
 echo "This will deploy stub contracts for external dependencies"
 echo "(WalletRegistry, ReimbursementPool, TBTCToken v1)"
-echo "and the full pBTC contract suite."
+echo "and the full plsBTC contract suite."
 echo ""
 
 # Deploy all contracts in order, INCLUDING the wiring/authorization steps.
@@ -140,7 +140,7 @@ if [ -d "$DEPLOY_DIR" ]; then
   BANK_ADDR=$(node -e "console.log(require('./${DEPLOY_DIR}/Bank.json').address)" 2>/dev/null || echo "")
   BRIDGE_ADDR=$(node -e "console.log(require('./${DEPLOY_DIR}/Bridge.json').address)" 2>/dev/null || echo "")
 
-  echo "  VITE_PBTC_TOKEN_ADDRESS=${TBTC_ADDR}"
+  echo "  VITE_PLSBTC_TOKEN_ADDRESS=${TBTC_ADDR}"
   echo "  VITE_BANK_ADDRESS=${BANK_ADDR}"
   echo "  VITE_BRIDGE_ADDRESS=${BRIDGE_ADDR}"
   echo ""

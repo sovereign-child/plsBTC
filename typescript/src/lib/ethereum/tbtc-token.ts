@@ -40,7 +40,7 @@ export class EthereumTBTCToken
         deployment = MainnetTBTCTokenDeployment
         break
       // PulseChain is EVM-compatible — reuse the canonical ABI; the deployed
-      // pBTC address is supplied via config.address.
+      // plsBTC address is supplied via config.address.
       case Chains.Ethereum.PulseChain:
       case Chains.Ethereum.PulseChainTestnet:
         deployment = LocalTBTCTokenDeployment

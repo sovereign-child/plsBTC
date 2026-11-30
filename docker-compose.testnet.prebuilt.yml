@@ -1,5 +1,5 @@
 ###############################################################################
-# pBTC Testnet — Pre-built Images (no local build required)
+# plsBTC Testnet — Pre-built Images (no local build required)
 #
 # Usage:
 #   docker compose -f docker-compose.testnet.prebuilt.yml --env-file .env.testnet up -d
@@ -8,11 +8,11 @@
 # locally. Faster startup for testers who just want to run the stack.
 ###############################################################################
 
-name: pbtc-testnet
+name: plsbtc-testnet
 
 services:
   bridge-api:
-    image: ghcr.io/soverign-child/pbtc-bridge-api:testnet
+    image: ghcr.io/soverign-child/plsbtc-bridge-api:testnet
     restart: unless-stopped
     ports:
       - "${BRIDGE_API_PORT:-3007}:3007"
@@ -44,7 +44,7 @@ services:
       start_period: 10s
 
   portal:
-    image: ghcr.io/soverign-child/pbtc-portal:testnet
+    image: ghcr.io/soverign-child/plsbtc-portal:testnet
     restart: unless-stopped
     ports:
       - "${PORTAL_PORT:-8080}:80"

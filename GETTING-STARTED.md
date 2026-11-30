@@ -1,10 +1,10 @@
-# pBTC — Getting Started for Community Testers
+# plsBTC — Getting Started for Community Testers
 
-Get the pBTC testnet stack running in under 5 minutes.
+Get the plsBTC testnet stack running in under 5 minutes.
 
-## What is pBTC?
+## What is plsBTC?
 
-pBTC is a decentralized Bitcoin bridge to Pulsechain. Lock BTC, receive pBTC (an ERC-20 on Pulsechain). Burn pBTC, receive BTC back. This testnet build uses a mock bridge for rapid testing — no real BTC is involved.
+plsBTC is a decentralized Bitcoin bridge to Pulsechain. Lock BTC, receive plsBTC (an ERC-20 on Pulsechain). Burn plsBTC, receive BTC back. This testnet build uses a mock bridge for rapid testing — no real BTC is involved.
 
 ## Prerequisites
 
@@ -20,12 +20,12 @@ Optional (for Docker mode):
 The fastest way to get everything running:
 
 ```bash
-git clone https://github.com/sovereign-child/pBTC.git
-cd pBTC
+git clone https://github.com/sovereign-child/plsBTC.git
+cd plsBTC
 
 # Install dependencies
-cd apps/pbtc-bridge-api && npm install && cd ../..
-cd apps/pbtc-portal && npm install && cd ../..
+cd apps/plsbtc-bridge-api && npm install && cd ../..
+cd apps/plsbtc-portal && npm install && cd ../..
 
 # Launch the command center
 node scripts/command-center.mjs
@@ -50,8 +50,8 @@ Once running:
 ## Quick Start — Docker (one command)
 
 ```bash
-git clone https://github.com/sovereign-child/pBTC.git
-cd pBTC
+git clone https://github.com/sovereign-child/plsBTC.git
+cd plsBTC
 cp .env.testnet.example .env.testnet
 docker compose -f docker-compose.testnet.yml up --build
 ```
@@ -65,7 +65,7 @@ To add Prometheus + Grafana dashboards:
 ```bash
 docker compose -f docker-compose.testnet.yml --profile full up --build
 ```
-- **Grafana**: http://localhost:3000 (admin / pbtc-testnet)
+- **Grafana**: http://localhost:3000 (admin / plsbtc-testnet)
 - **Prometheus**: http://localhost:9090
 
 ## Quick Start — Manual (no Docker)
@@ -73,7 +73,7 @@ docker compose -f docker-compose.testnet.yml --profile full up --build
 ### 1. Start the Bridge API
 
 ```bash
-cd apps/pbtc-bridge-api
+cd apps/plsbtc-bridge-api
 npm install
 BRIDGE_API_MODE=mock PORT=3007 npx tsx src/index.ts
 ```
@@ -93,7 +93,7 @@ curl -X POST http://localhost:3007/guardians/heartbeat \
 ### 3. Start the Portal
 
 ```bash
-cd apps/pbtc-portal
+cd apps/plsbtc-portal
 npm install
 VITE_BRIDGE_API_URL=http://localhost:3007 npm run dev
 ```
@@ -113,9 +113,9 @@ node scripts/simulate-bridge.mjs http://localhost:3007 --fast
 This tests:
 1. Health check
 2. Guardian registration + verification
-3. Deposit initiation (BTC -> pBTC)
+3. Deposit initiation (BTC -> plsBTC)
 4. Deposit lifecycle polling
-5. Redemption initiation (pBTC -> BTC)
+5. Redemption initiation (plsBTC -> BTC)
 6. Redemption lifecycle polling
 7. Metrics verification
 8. Prometheus endpoint
@@ -174,12 +174,12 @@ Available at `GET /metrics` in Prometheus text format. Key metrics:
 
 | Metric | Description |
 |--------|-------------|
-| `pbtc_bridge_requests_total` | Request count by operation |
-| `pbtc_bridge_request_duration_ms` | Latency histogram |
-| `pbtc_guardians_active` | Active guardian count |
-| `pbtc_minting_allowed` | Whether minting is enabled |
-| `pbtc_pending_deposits` | Pending deposit count |
-| `pbtc_pending_redemptions` | Pending redemption count |
+| `plsbtc_bridge_requests_total` | Request count by operation |
+| `plsbtc_bridge_request_duration_ms` | Latency histogram |
+| `plsbtc_guardians_active` | Active guardian count |
+| `plsbtc_minting_allowed` | Whether minting is enabled |
+| `plsbtc_pending_deposits` | Pending deposit count |
+| `plsbtc_pending_redemptions` | Pending redemption count |
 
 ## Data Persistence
 
@@ -191,10 +191,10 @@ The bridge API saves state to `data/bridge-state.json` (configurable via `STORE_
 ## Project Structure
 
 ```
-pBTC/
+plsBTC/
   apps/
-    pbtc-bridge-api/    # Bridge API (Express, TypeScript)
-    pbtc-portal/        # Web portal (React, Vite)
+    plsbtc-bridge-api/    # Bridge API (Express, TypeScript)
+    plsbtc-portal/        # Web portal (React, Vite)
   solidity/             # Smart contracts (tBTC v2 fork)
   scripts/
     command-center.mjs  # Interactive terminal dashboard
@@ -219,4 +219,4 @@ pBTC/
 - Connect MetaMask to Pulsechain Testnet (Chain ID 943, RPC: https://rpc.v4.testnet.pulsechain.com)
 - Try the portal's deposit/redeem UI
 - Check the Grafana dashboards for real-time metrics
-- Report issues at https://github.com/sovereign-child/pBTC/issues
+- Report issues at https://github.com/sovereign-child/plsBTC/issues

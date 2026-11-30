@@ -1,49 +1,49 @@
 groups:
-  - name: pbtc-bridge
+  - name: plsbtc-bridge
     rules:
       - alert: BridgeApiDown
-        expr: up{job="pbtc-bridge-api"} == 0
+        expr: up{job="plsbtc-bridge-api"} == 0
         for: 2m
         labels:
           severity: critical
         annotations:
-          summary: "pBTC Bridge API is down"
+          summary: "plsBTC Bridge API is down"
           description: "Bridge API has been unreachable for more than 2 minutes."
 
       - alert: MintingDisabled
-        expr: pbtc_minting_allowed == 0
+        expr: plsbtc_minting_allowed == 0
         for: 5m
         labels:
           severity: warning
         annotations:
-          summary: "pBTC minting is disabled"
+          summary: "plsBTC minting is disabled"
           description: "Guardian quorum not met — minting has been paused for 5+ minutes."
 
       - alert: HighFailureRate
         expr: |
           (
-            sum(rate(pbtc_bridge_requests_failed_total[5m]))
+            sum(rate(plsbtc_bridge_requests_failed_total[5m]))
             /
-            sum(rate(pbtc_bridge_requests_total[5m]))
+            sum(rate(plsbtc_bridge_requests_total[5m]))
           ) > 0.05
         for: 3m
         labels:
           severity: warning
         annotations:
-          summary: "pBTC Bridge API failure rate above 5%"
+          summary: "plsBTC Bridge API failure rate above 5%"
           description: "More than 5% of requests are failing over the last 5 minutes."
 
       - alert: HighPendingQueue
-        expr: pbtc_pending_queue_depth > 50
+        expr: plsbtc_pending_queue_depth > 50
         for: 10m
         labels:
           severity: warning
         annotations:
-          summary: "pBTC pending queue depth is high"
+          summary: "plsBTC pending queue depth is high"
           description: "More than 50 operations pending for 10+ minutes."
 
       - alert: NoGuardianHeartbeat
-        expr: pbtc_guardians_active == 0
+        expr: plsbtc_guardians_active == 0
         for: 3m
         labels:
           severity: critical
@@ -52,7 +52,7 @@ groups:
           description: "Zero guardians have sent a heartbeat within the TTL window."
 
       - alert: SlowDeposits
-        expr: pbtc_median_deposit_completion_ms > 300000
+        expr: plsbtc_median_deposit_completion_ms > 300000
         for: 5m
         labels:
           severity: warning

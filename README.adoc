@@ -72,7 +72,7 @@ This repository contains the following modules:
 - link:yearn/[Yearn vault smart contracts],
 - link:monitoring/[Monitoring tool],
 - link:cross-chain/[Cross-chain smart contracts],
-- link:apps/[pBTC applications (portal + bridge API)].
+- link:apps/[plsBTC applications (portal + bridge API)].
 
 Please refer module-level README for specific module's installation and
 usage instructions.

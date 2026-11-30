@@ -1,0 +1,69 @@
+= plsBTC Branding and Naming Policy
+
+== Decision
+
+*Renamed from `pBTC` to `plsBTC` on 2026-11-29.* On PulseChain, `pBTC` is already the symbol of *pTokens BTC*
+(`0x5228a22e72ccc52d415ecfd199f99d0665e7733b`). That token was deployed on Ethereum by pNetwork in 2020 and copied into PulseChain by the 2023 state fork.
+It has no BTC backing on PulseChain, its mint authority (`0x3423Fb35…7ddb`, an EOA) was never renounced, and an ERC-777 default operator
+(`0xD3b7e49a…179bE`) can move holders' tokens. On PulseChain the `p` prefix also conventionally marks unbacked fork copies (pDAI and others).
+This project has *no* association with that token. Do not reintroduce `pBTC`, or tickers containing it (e.g. `tpBTC`), anywhere user-facing.
+
+*Contract metadata (decided 2026-11-29):* the token contract now deploys as `"plsBTC" / "plsBTC"` (`solidity/contracts/token/TBTC.sol`),
+so the UI brand and on-chain metadata match. The underlying infrastructure is still Threshold's tBTC v2 design, and that stays visible on audit,
+security and developer pages. Existing testnet deployments still carry the old `tBTC v2 / tBTC` metadata and must be redeployed. The EIP-2612 permit
+domain separator changes with the name, so permit signatures from old deployments don't carry over.
+
+
+Use `plsBTC` as the product and user-facing brand.
+
+Do *not* hide the underlying protocol identity when it matters for user trust,
+contract verification, or explorer matching.
+
+== Recommended naming pattern
+
+- Marketing/UI primary label: `plsBTC`
+- Technical subtitle (where relevant): `Powered by TBTC infrastructure`
+- Contract-level labels: use exact on-chain names/symbols as deployed
+
+== Why this matters
+
+- Users must be able to reconcile UI claims with on-chain contracts.
+- Explorer pages, ABIs, and token symbols may still reference TBTC naming.
+- Full replacement of protocol naming can look deceptive if contract metadata
+  still uses TBTC labels.
+
+== UX copy rules
+
+- Top-level app heading: `plsBTC Portal`
+- Bridge actions: `Bridge BTC <-> Pulsechain`
+- Token references in dashboards:
+  - Prefer `plsBTC` as display name
+  - Add info tooltip: `plsBTC uses TBTC bridge infrastructure`
+- Legal/footer text:
+  - `plsBTC is a Pulsechain-branded integration powered by TBTC contracts and
+    operators.`
+
+== Where TBTC should still be visible
+
+- Contract addresses page
+- Audit/security pages
+- ABI/developer docs
+- Any explorer-linked token or contract symbol
+
+== Where TBTC can be minimized
+
+- Hero/landing messaging
+- Campaign pages
+- Social graphics
+- General app navigation and labels
+
+== Color and visual system
+
+Use Pulsechain-first visual identity for UI theme while keeping technical names
+accurate in metadata and docs.
+
+== Non-negotiable transparency
+
+Never imply that protocol contracts are different from what is deployed on-chain.
+If an on-chain contract/token says TBTC, surface that exact value where users
+validate contracts and assets.

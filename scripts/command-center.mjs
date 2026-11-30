@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// ─── pBTC Command Center ────────────────────────────────────────────────
+// ─── plsBTC Command Center ────────────────────────────────────────────────
 //
 // Interactive terminal dashboard for launching, monitoring, and testing
-// the entire pBTC testnet stack. Zero external dependencies — uses only
+// the entire plsBTC testnet stack. Zero external dependencies — uses only
 // Node.js built-ins.
 //
 // Usage:
@@ -37,7 +37,7 @@ const services = [
     healthUrl: "http://localhost:3007/health",
     cmd: "npx",
     args: ["tsx", "src/index.ts"],
-    cwd: path.join(ROOT, "apps/pbtc-bridge-api"),
+    cwd: path.join(ROOT, "apps/plsbtc-bridge-api"),
     env: { BRIDGE_API_MODE: "mock", PORT: "3007", CORS_ORIGIN: "*" },
     status: "stopped", // stopped | starting | running | error
     process: null,
@@ -47,12 +47,12 @@ const services = [
   {
     id: "portal",
     name: "Portal (Vite)",
-    description: "pBTC web portal (React + Vite dev server)",
+    description: "plsBTC web portal (React + Vite dev server)",
     port: 5173,
     healthUrl: "http://localhost:5173",
     cmd: "npm",
     args: ["run", "dev"],
-    cwd: path.join(ROOT, "apps/pbtc-portal"),
+    cwd: path.join(ROOT, "apps/plsbtc-portal"),
     env: {
       VITE_BRIDGE_API_URL: "http://localhost:3007",
       VITE_PULSECHAIN_CHAIN_ID: "943",
@@ -378,7 +378,7 @@ function render() {
   // Header
   out += `${BOLD}${CYAN}`
   out += `╔${"═".repeat(cols - 2)}╗\n`
-  out += `║${" ".repeat(Math.floor((cols - 24) / 2))}pBTC Command Center${" ".repeat(Math.ceil((cols - 24) / 2))}║\n`
+  out += `║${" ".repeat(Math.floor((cols - 24) / 2))}plsBTC Command Center${" ".repeat(Math.ceil((cols - 24) / 2))}║\n`
   out += `╚${"═".repeat(cols - 2)}╝${RESET}\n`
   out += "\n"
 
