@@ -1,0 +1,26 @@
+name: plsBTC Reserve Auditor
+
+on:
+  pull_request:
+    paths:
+      - "tools/reserve-auditor/**"
+      - ".github/workflows/plsbtc-reserve-auditor.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/reserve-auditor/**"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/reserve-auditor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
