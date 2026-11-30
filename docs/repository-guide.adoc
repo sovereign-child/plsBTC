@@ -12,7 +12,7 @@ This repository hosts the tBTC v2 protocol codebase and related tooling:
 - TypeScript SDK
 - System and monitoring tools
 - Operator runbooks and starter kits
-- pBTC demo applications (frontend + bridge API)
+- plsBTC demo applications (frontend + bridge API)
 
 == Start here by goal
 
@@ -33,15 +33,15 @@ This repository hosts the tBTC v2 protocol codebase and related tooling:
   - `yarn build`
   - `yarn test`
 
-=== I want to run bridge demo apps (pBTC)
+=== I want to run bridge demo apps (plsBTC)
 
-- Frontend: link:../apps/pbtc-portal/README.md[apps/pbtc-portal/README.md]
-- API: link:../apps/pbtc-bridge-api/README.md[apps/pbtc-bridge-api/README.md]
+- Frontend: link:../apps/plsbtc-portal/README.md[apps/plsbtc-portal/README.md]
+- API: link:../apps/plsbtc-bridge-api/README.md[apps/plsbtc-bridge-api/README.md]
 
 Typical local flow:
 
-1. Start bridge API in `apps/pbtc-bridge-api`
-2. Set `VITE_BRIDGE_API_URL` in `apps/pbtc-portal`
+1. Start bridge API in `apps/plsbtc-bridge-api`
+2. Set `VITE_BRIDGE_API_URL` in `apps/plsbtc-portal`
 3. Start portal and test deposit/redeem UX against mock or upstream mode
 
 === I want validator/operator runbooks
@@ -63,9 +63,9 @@ Typical local flow:
 - link:../system-tests/[system-tests/] — system scenarios
 - link:../monitoring/[monitoring/] — event monitoring/telemetry component
 - link:../yearn/[yearn/] — Yearn-related contracts/strategies
-- link:../apps/[apps/] — pBTC app surfaces:
-  - `pbtc-portal/` (frontend)
-  - `pbtc-bridge-api/` (bridge action API)
+- link:../apps/[apps/] — plsBTC app surfaces:
+  - `plsbtc-portal/` (frontend)
+  - `plsbtc-bridge-api/` (bridge action API)
 - link:../ops/[ops/] — operator starter kits and operational templates
 - link:./[docs/] — architecture docs, RFCs, and runbooks
 
@@ -78,7 +78,7 @@ Baseline tools you will commonly need:
 
 - Node.js (module-dependent; several legacy modules still reference Node 14+)
 - Yarn classic (`1.x`) for most legacy modules
-- npm (used by `apps/pbtc-bridge-api`)
+- npm (used by `apps/plsbtc-bridge-api`)
 - Docker (for some operator/monitoring workflows)
 
 Repository baseline:
@@ -107,8 +107,8 @@ At repository root:
 
 Bridge API contract smoke tests are executed by:
 
-- local: `npm run test:contract` in `apps/pbtc-bridge-api`
-- CI workflow: `pbtc-bridge-api.yml`
+- local: `npm run test:contract` in `apps/plsbtc-bridge-api`
+- CI workflow: `plsbtc-bridge-api.yml`
 
 === Typical change strategy
 
@@ -121,16 +121,16 @@ Bridge API contract smoke tests are executed by:
 - High-level protocol docs: link:README.adoc[docs/README.adoc]
 - Documentation governance: link:documentation-governance.adoc[Documentation Governance]
 - Engineering readiness checklist: link:engineering-readiness-checklist.adoc[Engineering Readiness Checklist]
-- Branding policy: link:pbtc-branding-policy.adoc[pBTC Branding and Naming Policy]
-- pBTC marketing plan: link:pbtc-go-to-market-plan.adoc[pBTC Go-To-Market Plan]
-- pBTC campaign calendar: link:pbtc-campaign-calendar-4-week.adoc[pBTC 4-Week Campaign Calendar]
-- pBTC KPI dashboard spec: link:pbtc-kpi-dashboard-spec.adoc[pBTC KPI Dashboard Specification]
-- pBTC transparency page spec: link:pbtc-transparency-page-spec.adoc[pBTC Transparency Page Specification]
-- pBTC go-live checklist: link:pbtc-go-live-checklist.adoc[pBTC Go-Live Checklist]
-- pBTC go-live worksheet: link:pbtc-go-live-checklist-template.adoc[pBTC Go-Live Checklist Template]
-- pBTC go-live testnet draft: link:pbtc-go-live-checklist-testnet-draft.adoc[pBTC Go-Live Checklist Testnet Draft]
-- pBTC go-live mainnet draft: link:pbtc-go-live-checklist-mainnet-draft.adoc[pBTC Go-Live Checklist Mainnet Draft]
-- pBTC testnet onboarding and feedback: link:pbtc-testnet-onboarding-and-feedback.adoc[pBTC Testnet Onboarding and Feedback Operations Playbook]
+- Branding policy: link:plsbtc-branding-policy.adoc[plsBTC Branding and Naming Policy]
+- plsBTC marketing plan: link:plsbtc-go-to-market-plan.adoc[plsBTC Go-To-Market Plan]
+- plsBTC campaign calendar: link:plsbtc-campaign-calendar-4-week.adoc[plsBTC 4-Week Campaign Calendar]
+- plsBTC KPI dashboard spec: link:plsbtc-kpi-dashboard-spec.adoc[plsBTC KPI Dashboard Specification]
+- plsBTC transparency page spec: link:plsbtc-transparency-page-spec.adoc[plsBTC Transparency Page Specification]
+- plsBTC go-live checklist: link:plsbtc-go-live-checklist.adoc[plsBTC Go-Live Checklist]
+- plsBTC go-live worksheet: link:plsbtc-go-live-checklist-template.adoc[plsBTC Go-Live Checklist Template]
+- plsBTC go-live testnet draft: link:plsbtc-go-live-checklist-testnet-draft.adoc[plsBTC Go-Live Checklist Testnet Draft]
+- plsBTC go-live mainnet draft: link:plsbtc-go-live-checklist-mainnet-draft.adoc[plsBTC Go-Live Checklist Mainnet Draft]
+- plsBTC testnet onboarding and feedback: link:plsbtc-testnet-onboarding-and-feedback.adoc[plsBTC Testnet Onboarding and Feedback Operations Playbook]
 - Bridge rebate deployment: link:bridge-rebate-governance-deployment.adoc[Bridge Rebate Governance Deployment]
 - Validator sidecar runbook: link:pulsechain-validator-sidecar-runbook.adoc[Pulsechain Validator Sidecar Runbook]
 
@@ -142,11 +142,11 @@ Use these as defaults when opening PRs. Final label choice should match the prim
 |===
 |Directory |Default `area:*` |Common `type:*`
 
-|`apps/pbtc-bridge-api`
+|`apps/plsbtc-bridge-api`
 |`area:api`
 |`type:feature`, `type:fix`, `type:chore`, `type:breaking`
 
-|`apps/pbtc-portal`
+|`apps/plsbtc-portal`
 |`area:frontend`
 |`type:feature`, `type:fix`, `type:chore`, `type:breaking`
 

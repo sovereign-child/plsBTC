@@ -15,4 +15,4 @@ CLAUDE.md
 .env
 
 # Bridge API persistent state
-apps/pbtc-bridge-api/data/
+apps/plsbtc-bridge-api/data/

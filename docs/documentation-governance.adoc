@@ -41,7 +41,7 @@ Use this checklist in PR descriptions when docs are touched:
 - [ ] Updated affected docs for behavior/API/config changes
 - [ ] Verified commands and paths in modified docs
 - [ ] Added/updated links from the nearest index (`README` or `docs/README`)
-- [ ] Kept terminology consistent (tBTC vs pBTC where context requires)
+- [ ] Kept terminology consistent (tBTC vs plsBTC where context requires)
 - [ ] Confirmed no stale references to removed files/workflows
 
 == Change categories and expectations
@@ -70,8 +70,8 @@ Apply labels to improve triage and reviewer routing.
 === Core labels
 
 - `area:docs` for documentation-only or docs-heavy changes
-- `area:api` for `apps/pbtc-bridge-api` contract, behavior, or schema changes
-- `area:frontend` for `apps/pbtc-portal` UI or client-side behavior changes
+- `area:api` for `apps/plsbtc-bridge-api` contract, behavior, or schema changes
+- `area:frontend` for `apps/plsbtc-portal` UI or client-side behavior changes
 - `area:contracts` for Solidity or on-chain deployment changes
 - `area:ops` for runbooks, sidecar operations, alerts, or reliability workflows
 

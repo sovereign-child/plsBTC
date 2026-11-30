@@ -8,13 +8,13 @@ const currentMajor = Number(currentNode.split(".")[0])
 
 const moduleGuidance = [
   {
-    path: "apps/pbtc-bridge-api",
+    path: "apps/plsbtc-bridge-api",
     manager: "npm",
     node: ">=20 recommended",
     commands: ["npm install", "npm run build", "npm run test:contract"],
   },
   {
-    path: "apps/pbtc-portal",
+    path: "apps/plsbtc-portal",
     manager: "yarn",
     node: ">=18 recommended",
     commands: ["yarn install", "yarn build"],
@@ -51,7 +51,7 @@ function hasCommand(command) {
 const npmPresent = hasCommand("npm")
 const yarnPresent = hasCommand("yarn")
 
-console.log("\n=== pBTC/tBTC Monorepo Bootstrap ===")
+console.log("\n=== plsBTC/tBTC Monorepo Bootstrap ===")
 console.log(`Node.js detected: ${currentNode}`)
 
 if (currentMajor < 16) {

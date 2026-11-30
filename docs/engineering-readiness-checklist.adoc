@@ -23,7 +23,7 @@ Require the checks that validate touched areas. At minimum:
 - `monitoring` (for monitoring changes)
 - `system-tests` (when integration paths are touched)
 - `yearn` (for Yearn module changes)
-- `pbtc-bridge-api` (for `apps/pbtc-bridge-api` changes)
+- `plsbtc-bridge-api` (for `apps/plsbtc-bridge-api` changes)
 - relevant `cross-chain-*` workflows for chain package changes
 
 == CODEOWNERS enforcement

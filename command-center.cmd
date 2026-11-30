@@ -1,4 +1,4 @@
 @echo off
-title pBTC Command Center
+title plsBTC Command Center
 cd /d "%~dp0"
 node scripts/command-center.mjs %*

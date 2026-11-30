@@ -1,12 +1,12 @@
 ###############################################################################
-# pBTC Testnet — Full Stack
+# plsBTC Testnet — Full Stack
 #
-# Brings up the entire pBTC testnet experience in one command:
+# Brings up the entire plsBTC testnet experience in one command:
 #   docker compose -f docker-compose.testnet.yml up --build
 #
 # Services:
 #   bridge-api    — mock bridge API (deposit/redeem lifecycle)
-#   portal        — pBTC web portal (React + Vite, served by nginx)
+#   portal        — plsBTC web portal (React + Vite, served by nginx)
 #   monitor       — tBTC monitoring sidecar      (--profile full)
 #   prometheus    — metrics collection            (--profile full)
 #   grafana       — dashboards and visualization  (--profile full)
@@ -20,15 +20,15 @@
 #   Grafana:    http://localhost:3000    (--profile full)
 ###############################################################################
 
-name: pbtc-testnet
+name: plsbtc-testnet
 
 services:
   # ── Bridge API (mock mode — no chain dependencies) ──────────────────────
   bridge-api:
     build:
-      context: ./apps/pbtc-bridge-api
+      context: ./apps/plsbtc-bridge-api
       dockerfile: Dockerfile
-    image: pbtc-bridge-api:testnet
+    image: plsbtc-bridge-api:testnet
     restart: unless-stopped
     ports:
       - "${BRIDGE_API_PORT:-3007}:3007"
@@ -65,20 +65,20 @@ services:
   # ── Portal (static React app, testnet defaults) ────────────────────────
   portal:
     build:
-      context: ./apps/pbtc-portal
+      context: ./apps/plsbtc-portal
       dockerfile: Dockerfile
       args:
         VITE_PULSECHAIN_CHAIN_ID: "${VITE_PULSECHAIN_CHAIN_ID:-943}"
         VITE_PULSECHAIN_RPC_URL: "${VITE_PULSECHAIN_RPC_URL:-https://rpc.v4.testnet.pulsechain.com}"
         VITE_PULSECHAIN_NETWORK_NAME: "${VITE_PULSECHAIN_NETWORK_NAME:-Pulsechain Testnet}"
         VITE_PULSECHAIN_EXPLORER_BASE_URL: "${VITE_PULSECHAIN_EXPLORER_BASE_URL:-https://scan.v4.testnet.pulsechain.com}"
-        VITE_PBTC_TOKEN_ADDRESS: "${VITE_PBTC_TOKEN_ADDRESS:-}"
+        VITE_PLSBTC_TOKEN_ADDRESS: "${VITE_PLSBTC_TOKEN_ADDRESS:-}"
         VITE_BANK_ADDRESS: "${VITE_BANK_ADDRESS:-}"
         VITE_BRIDGE_ADDRESS: "${VITE_BRIDGE_ADDRESS:-}"
         VITE_BTC_PRICE_USD: "${VITE_BTC_PRICE_USD:-95000}"
         VITE_BRIDGE_API_URL: "${VITE_BRIDGE_API_URL:-http://localhost:3007}"
         VITE_TVL_API_URL: "${VITE_TVL_API_URL:-}"
-    image: pbtc-portal:testnet
+    image: plsbtc-portal:testnet
     restart: unless-stopped
     ports:
       - "${PORTAL_PORT:-8080}:80"
@@ -183,9 +183,9 @@ services:
       - "${GRAFANA_PORT:-3000}:3000"
     environment:
       GF_SECURITY_ADMIN_USER: "${GRAFANA_ADMIN_USER:-admin}"
-      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:-pbtc-testnet}"
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:-plsbtc-testnet}"
       GF_USERS_ALLOW_SIGN_UP: "false"
-      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/pbtc-bridge.json
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/plsbtc-bridge.json
     volumes:
       - ./ops/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./ops/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro

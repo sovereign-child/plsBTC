@@ -2,16 +2,16 @@
 set -euo pipefail
 
 ########################################################################
-# pBTC Testnet — Instant Start (no git clone required)
+# plsBTC Testnet — Instant Start (no git clone required)
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/soverign-child/pBTC/main/testnet-instant.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/soverign-child/plsBTC/main/testnet-instant.sh | bash
 #
 # Downloads compose + env files, pulls pre-built images, launches stack.
 ########################################################################
 
-REPO_RAW="https://raw.githubusercontent.com/soverign-child/pBTC/main"
-WORK_DIR="$HOME/pbtc-testnet"
+REPO_RAW="https://raw.githubusercontent.com/soverign-child/plsBTC/main"
+WORK_DIR="$HOME/plsbtc-testnet"
 
 GREEN='\033[0;32m'
 CYAN='\033[0;36m'
@@ -20,7 +20,7 @@ NC='\033[0m'
 
 echo ""
 echo -e "${CYAN}${BOLD}╔══════════════════════════════════════════════╗${NC}"
-echo -e "${CYAN}${BOLD}║       pBTC Testnet — Instant Launch          ║${NC}"
+echo -e "${CYAN}${BOLD}║       plsBTC Testnet — Instant Launch          ║${NC}"
 echo -e "${CYAN}${BOLD}╚══════════════════════════════════════════════╝${NC}"
 echo ""
 
@@ -46,7 +46,7 @@ echo "Pulling pre-built images and starting stack..."
 docker compose --env-file .env.testnet up --pull always -d
 
 echo ""
-echo -e "${GREEN}${BOLD}pBTC Testnet is running!${NC}"
+echo -e "${GREEN}${BOLD}plsBTC Testnet is running!${NC}"
 echo ""
 echo -e "  Portal:          ${CYAN}http://localhost:8080${NC}"
 echo -e "  Testnet Status:  ${CYAN}http://localhost:8080/#/testnet${NC}"

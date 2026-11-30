@@ -1,6 +1,6 @@
-# pBTC Security Roadmap
+# plsBTC Security Roadmap
 
-> **Status:** working draft for decision-making. pBTC is a fork of Threshold
+> **Status:** working draft for decision-making. plsBTC is a fork of Threshold
 > Network's **tBTC v2** retargeted to **PulseChain**. This document is the single
 > source of truth for the bridge's trust model, threat model, the path from the
 > current (mock) testnet build to a safe production launch, and the open
@@ -16,11 +16,11 @@
 
 - **No bridge is trustless.** Zamyatin et al. (FC 2021) prove correct cross-chain
   communication is impossible without *some* trust assumption. Every BTC bridge —
-  including tBTC and pBTC — is **trust-minimized**, never trustless. We will say
+  including tBTC and plsBTC — is **trust-minimized**, never trustless. We will say
   so plainly and never market otherwise.
 - **The two security jobs are separate and must not be conflated:**
   1. **Verification** — proving a BTC deposit really happened. Best done by
-     **on-chain SPV** (math, the LightRelay light client). *This is pBTC's
+     **on-chain SPV** (math, the LightRelay light client). *This is plsBTC's
      strongest inherited component.*
   2. **Custody** — holding the BTC keys and signing to move it. This is the
      honeypot and the hard problem. **~half of all bridge losses are custody-key
@@ -35,14 +35,14 @@
 
 ## 1. Current state vs. target (the gap)
 
-| Component | tBTC v2 design (inherited) | pBTC **as currently wired** | Target |
+| Component | tBTC v2 design (inherited) | plsBTC **as currently wired** | Target |
 |---|---|---|---|
 | Deposit verification | On-chain SPV (`LightRelay.sol`) | Real contract present; **not exercised** by the mock API | On-chain SPV, full proofs, **no optimistic path at launch** |
 | Custody / signing | 51-of-100 threshold-ECDSA, staked, slashable | **`TestWalletRegistry` stub** (`deploy/00_resolve_wallet_registry.ts`) | Distributed threshold signing + slashing (phased) |
 | Mint authorization | Bank balance from proven sweep | **Mock/proxy API** + "guardian heartbeat" liveness ping | Proven-deposit-only minting + guardian veto layer |
 | Watchtower / fraud | Guardians veto optimistic mints; `RedemptionWatchtower.sol` | Heartbeat only (no teeth) | Validator-run guardian sidecars with veto + pause + slashing |
 
-**Bottom line:** today pBTC has tBTC's *code* but not its *trust model*. The
+**Bottom line:** today plsBTC has tBTC's *code* but not its *trust model*. The
 running bridge's real security is that of a **mock**. Nothing here should touch
 real BTC until the items below are met.
 
@@ -74,7 +74,7 @@ single host/person/cloud, HSM/MPC, economic slashing, tiny caps early.
 
 **Initialization / upgrade logic is as dangerous as keys (Nomad, ~$190M):** an
 upgrade set trusted roots to `0x00`, which equalled "valid," so any message
-passed and `process()` was unguarded. **Because pBTC replaced the WalletRegistry
+passed and `process()` was unguarded. **Because plsBTC replaced the WalletRegistry
 and modified deploy/init, this class is our #1 audit target.**
 
 **Refuted (do not rely on):** "operator rotation alone prevents collusion" — it
@@ -108,7 +108,7 @@ layer where breadth actually helps.
 
 ### Layer 3 — Guardian / watchtower: validator-run sidecars (where "1000" belongs)
 This is the team's proposal, assigned to the layer where more = better:
-- PulseChain validators run a **pBTC guardian sidecar** that independently:
+- PulseChain validators run a **plsBTC guardian sidecar** that independently:
   1. **Submits/maintains BTC headers** to `LightRelay` (keeps SPV live + removes
      the single-maintainer liveness risk — see §4).
   2. **Watchtowers**: re-checks every mint and custody action against the BTC
@@ -123,7 +123,7 @@ This is the team's proposal, assigned to the layer where more = better:
   a cryptographic one — not real security. As a **veto + pause + header-relay**
   layer, breadth genuinely strengthens it, so **1000 makes sense here.**
 
-> **Critical caveat:** Layer 3 strongly secures the *minting* direction (no pBTC
+> **Critical caveat:** Layer 3 strongly secures the *minting* direction (no plsBTC
 > without real BTC). It does **not** by itself stop *custody* theft (Layer 2).
 > "1000 guardians" must never create a false sense that custody is solved.
 
@@ -131,7 +131,7 @@ This is the team's proposal, assigned to the layer where more = better:
 
 ## 4. SPV proof design — recommendation
 
-The SPV path is self-contained in pBTC (`LightRelay.sol`, no keep-core
+The SPV path is self-contained in plsBTC (`LightRelay.sol`, no keep-core
 dependency) and is the core of the safe design.
 
 1. **Use the inherited `LightRelay`.** It validates BTC headers on-chain
@@ -165,7 +165,7 @@ trust-minimized BTC→PulseChain path without depending on guardian honesty.
 
 ## 5. Other repos / services needed on PulseChain
 
-pBTC is **contracts + a mock API**. A real deployment needs an off-chain layer.
+plsBTC is **contracts + a mock API**. A real deployment needs an off-chain layer.
 
 **Required (build or run):**
 - **Bitcoin node(s)** — full node or Esplora/Electrum, for the relay maintainer,

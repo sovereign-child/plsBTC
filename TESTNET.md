@@ -1,6 +1,6 @@
-# pBTC Public Testnet
+# plsBTC Public Testnet
 
-Test the pBTC Bitcoin bridge on Pulsechain Testnet. One command to launch, zero chain dependencies in mock mode.
+Test the plsBTC Bitcoin bridge on Pulsechain Testnet. One command to launch, zero chain dependencies in mock mode.
 
 ## Prerequisites
 
@@ -13,10 +13,10 @@ Copy-paste one line. Done.
 
 ```bash
 # Linux / macOS
-curl -fsSL https://raw.githubusercontent.com/soverign-child/pBTC/main/testnet-instant.sh | bash
+curl -fsSL https://raw.githubusercontent.com/soverign-child/plsBTC/main/testnet-instant.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/soverign-child/pBTC/main/testnet-instant.ps1 | iex
+irm https://raw.githubusercontent.com/soverign-child/plsBTC/main/testnet-instant.ps1 | iex
 ```
 
 This downloads the compose file + env config and launches the pre-built stack. No repo clone, no build step.
@@ -24,8 +24,8 @@ This downloads the compose file + env config and launches the pre-built stack. N
 ## Standard Start (clone + build locally)
 
 ```bash
-git clone https://github.com/soverign-child/pBTC.git
-cd pBTC
+git clone https://github.com/soverign-child/plsBTC.git
+cd plsBTC
 
 # Linux / macOS
 bash testnet-start.sh
@@ -134,7 +134,7 @@ After `--full` startup:
 | Service | URL |
 | --- | --- |
 | **Prometheus** | http://localhost:9090 |
-| **Grafana** | http://localhost:3000 (admin / pbtc-testnet) |
+| **Grafana** | http://localhost:3000 (admin / plsbtc-testnet) |
 
 The monitoring sidecar also requires `ELECTRUM_URL` in `.env.testnet` if you want on-chain event detection.
 
@@ -144,7 +144,7 @@ Edit `.env.testnet` to customize. Key settings:
 
 ```bash
 # Set contract addresses once deployed on testnet
-VITE_PBTC_TOKEN_ADDRESS=0x...
+VITE_PLSBTC_TOKEN_ADDRESS=0x...
 VITE_BANK_ADDRESS=0x...
 VITE_BRIDGE_ADDRESS=0x...
 
@@ -204,19 +204,19 @@ The Bridge API exposes two observability endpoints:
 | `GET /metrics` | Prometheus text | Scrapable metrics for Prometheus/Grafana |
 
 Key Prometheus metrics:
-- `pbtc_bridge_requests_total{operation}` — request counter per operation
-- `pbtc_bridge_requests_failed_total{operation}` — failure counter
-- `pbtc_bridge_request_duration_ms_bucket{operation}` — latency histogram (p50/p95/p99)
-- `pbtc_guardians_active` / `pbtc_minting_allowed` — guardian state
-- `pbtc_pending_deposits` / `pbtc_pending_redemptions` — queue depth
-- `pbtc_http_requests_total{method,route,status}` — HTTP request breakdown
+- `plsbtc_bridge_requests_total{operation}` — request counter per operation
+- `plsbtc_bridge_requests_failed_total{operation}` — failure counter
+- `plsbtc_bridge_request_duration_ms_bucket{operation}` — latency histogram (p50/p95/p99)
+- `plsbtc_guardians_active` / `plsbtc_minting_allowed` — guardian state
+- `plsbtc_pending_deposits` / `plsbtc_pending_redemptions` — queue depth
+- `plsbtc_http_requests_total{method,route,status}` — HTTP request breakdown
 
 All API requests include structured JSON logging with correlation IDs (`x-correlation-id` header).
 
 ## Reporting Issues
 
 Use the **Submit Testnet Feedback** button on the Testnet Dashboard, or file directly:
-[New Testnet Feedback Issue](https://github.com/soverign-child/pBTC/issues/new?template=testnet-feedback.md)
+[New Testnet Feedback Issue](https://github.com/soverign-child/plsBTC/issues/new?template=testnet-feedback.md)
 
 When reporting, include:
 - Your wallet address
@@ -229,7 +229,7 @@ When reporting, include:
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌──────────────────┐
-│   pBTC Portal    │────▶│  Bridge API      │────▶│  Guardian HB     │
+│   plsBTC Portal    │────▶│  Bridge API      │────▶│  Guardian HB     │
 │   (nginx:80)     │     │  (node:3007)     │     │  (curl loop)     │
 │                  │     │                  │     │                  │
 │  - Bridge UI     │     │  - /health (JSON)│     │  - Heartbeat     │

@@ -1,20 +1,20 @@
 ########################################################################
-# pBTC Testnet — Instant Start for Windows (no git clone required)
+# plsBTC Testnet — Instant Start for Windows (no git clone required)
 #
 # Usage:
-#   irm https://raw.githubusercontent.com/soverign-child/pBTC/main/testnet-instant.ps1 | iex
+#   irm https://raw.githubusercontent.com/soverign-child/plsBTC/main/testnet-instant.ps1 | iex
 #
 # Downloads compose + env files, pulls pre-built images, launches stack.
 ########################################################################
 
 $ErrorActionPreference = "Stop"
 
-$RepoRaw = "https://raw.githubusercontent.com/soverign-child/pBTC/main"
-$WorkDir = Join-Path $env:USERPROFILE "pbtc-testnet"
+$RepoRaw = "https://raw.githubusercontent.com/soverign-child/plsBTC/main"
+$WorkDir = Join-Path $env:USERPROFILE "plsbtc-testnet"
 
 Write-Host ""
 Write-Host "======================================================" -ForegroundColor Cyan
-Write-Host "       pBTC Testnet — Instant Launch                   " -ForegroundColor Cyan
+Write-Host "       plsBTC Testnet — Instant Launch                   " -ForegroundColor Cyan
 Write-Host "======================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -42,7 +42,7 @@ docker compose --env-file .env.testnet up --pull always -d
 
 Write-Host ""
 Write-Host "======================================================" -ForegroundColor Green
-Write-Host "  pBTC Testnet is running!" -ForegroundColor Green
+Write-Host "  plsBTC Testnet is running!" -ForegroundColor Green
 Write-Host "======================================================" -ForegroundColor Green
 Write-Host ""
 Write-Host "  Portal:          http://localhost:8080"

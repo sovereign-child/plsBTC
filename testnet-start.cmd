@@ -1,5 +1,5 @@
 @echo off
-REM pBTC Testnet — One-Click Start (Windows)
+REM plsBTC Testnet — One-Click Start (Windows)
 REM
 REM Double-click this file or run from terminal:
 REM   testnet-start.cmd          (portal + API + guardian, mock mode)
@@ -11,7 +11,7 @@ setlocal enabledelayedexpansion
 
 echo.
 echo ======================================================
-echo            pBTC Testnet Quick Start
+echo            plsBTC Testnet Quick Start
 echo ======================================================
 echo.
 
@@ -63,7 +63,7 @@ goto :running
 
 echo.
 echo ======================================================
-echo   pBTC Testnet is running!
+echo   plsBTC Testnet is running!
 echo ======================================================
 echo.
 echo   Portal:          http://localhost:8080
@@ -87,7 +87,7 @@ exit /b 0
 if not exist ".env.testnet" (
     copy ".env.testnet.example" ".env.testnet" >nul 2>&1
 )
-echo Stopping pBTC testnet stack...
+echo Stopping plsBTC testnet stack...
 docker compose -f docker-compose.testnet.yml --env-file .env.testnet --profile full down --remove-orphans
 echo [OK] Stopped.
 pause

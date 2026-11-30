@@ -107,7 +107,7 @@ export async function loadEthereumCoreContracts(
 
 /**
  * Explicit core-contract addresses for an EVM chain the SDK does not bundle
- * deployment artifacts for (notably PulseChain / pBTC).
+ * deployment artifacts for (notably PulseChain / plsBTC).
  */
 export interface CoreContractAddresses {
   bridge: string
@@ -119,12 +119,12 @@ export interface CoreContractAddresses {
 /**
  * Loads tBTC core contracts at explicit addresses. Use this for EVM chains the
  * SDK has no bundled deployment for — e.g. PulseChain (chain 369) and PulseChain
- * testnet (943), where the pBTC fork deploys its own instances. The ABI is taken
+ * testnet (943), where the plsBTC fork deploys its own instances. The ABI is taken
  * from the canonical artifacts; the addresses are provided by the caller (from
- * the pBTC deployment export).
+ * the plsBTC deployment export).
  * @param signer Signer/provider to attach.
  * @param chainId EVM chain ID (e.g. `Chains.Ethereum.PulseChainTestnet`).
- * @param addresses Deployed pBTC core-contract addresses.
+ * @param addresses Deployed plsBTC core-contract addresses.
  * @throws If the signer's chain ID differs from `chainId`.
  */
 export async function loadEthereumCoreContractsAt(

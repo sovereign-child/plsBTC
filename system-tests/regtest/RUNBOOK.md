@@ -1,8 +1,8 @@
-# pBTC SPV e2e Runbook (Phase 1)
+# plsBTC SPV e2e Runbook (Phase 1)
 
 How to exercise the **Layer 1 (SPV) deposit-verification path** end to end —
 from automated offline tests to a live testnet deployment driven by the
-[relay maintainer](../../apps/pbtc-relay-maintainer/). Each level is more
+[relay maintainer](../../apps/plsbtc-relay-maintainer/). Each level is more
 realistic and more involved than the last.
 
 > **Honest scope:** Bitcoin *regtest* uses constant minimum difficulty, so it can
@@ -19,7 +19,7 @@ realistic and more involved than the last.
 Pure header + epoch logic, no network. Runs in CI on every PR.
 
 ```bash
-cd apps/pbtc-relay-maintainer
+cd apps/plsbtc-relay-maintainer
 npm install
 npm test          # 9 tests: header parsing, PoW, epoch/retarget-window math
 npm run typecheck
@@ -31,7 +31,7 @@ Proves the whole Bitcoin-side plumbing (Esplora client → header parse → wind
 assembly → PoW) against **real** testnet data. No node, no key, no funds.
 
 ```bash
-cd apps/pbtc-relay-maintainer
+cd apps/plsbtc-relay-maintainer
 RUN_BTC_INTEGRATION=1 npm test
 # fetches the tip, a real epoch-boundary header, and a real retarget window,
 # asserting every header satisfies its own PoW target.
@@ -40,11 +40,11 @@ RUN_BTC_INTEGRATION=1 npm test
 ## Level 3 — Local regtest: genesis + inclusion proof
 
 Bring up a regtest Bitcoin node + a local EVM, then run the deterministic e2e
-driver (`apps/pbtc-relay-maintainer/src/e2e/genesis-inclusion.ts`). It genesises
+driver (`apps/plsbtc-relay-maintainer/src/e2e/genesis-inclusion.ts`). It genesises
 the LightRelay at the regtest genesis epoch and verifies a transaction's SPV
 merkle inclusion proof against the block header's committed root. Covers genesis
 + tx-inclusion (not retarget — see scope note). This is what
-`.github/workflows/pbtc-e2e.yml` runs in CI.
+`.github/workflows/plsbtc-e2e.yml` runs in CI.
 
 ```bash
 # 1. Bitcoin regtest
@@ -57,12 +57,12 @@ npx hardhat deploy --network localhost --tags LightRelay
 RELAY=$(node -e "console.log(require('./deployments/localhost/LightRelay.json').address)")
 
 # 3. Run the deterministic genesis + inclusion-proof e2e driver
-cd ../apps/pbtc-relay-maintainer && npm ci
+cd ../apps/plsbtc-relay-maintainer && npm ci
 EVM_RPC_URL=http://127.0.0.1:8545 \
 RELAY_ADDRESS=$RELAY \
 MAINTAINER_PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80 \
 BITCOIND_RPC_URL=http://127.0.0.1:18443 \
-BITCOIND_RPC_USER=pbtc BITCOIND_RPC_PASS=pbtc \
+BITCOIND_RPC_USER=plsbtc BITCOIND_RPC_PASS=plsbtc \
 PROOF_LENGTH=4 \
 npm run e2e:regtest
 ```
@@ -78,12 +78,12 @@ network).
 Bitcoin **testnet** ↔ PulseChain **testnet (chain 943)**.
 
 ```bash
-# 1. Deploy the full pBTC suite to PulseChain testnet
+# 1. Deploy the full plsBTC suite to PulseChain testnet
 PULSECHAIN_TESTNET_RPC_URL=https://rpc.v4.testnet.pulsechain.com \
   ./scripts/deploy-testnet.sh
 
 # 2. Genesis the relay, then run it (feeds headers + retargets forever)
-cd apps/pbtc-relay-maintainer
+cd apps/plsbtc-relay-maintainer
 export RELAY_ADDRESS=<deployed LightRelay>
 export EVM_RPC_URL=https://rpc.v4.testnet.pulsechain.com
 export MAINTAINER_PRIVATE_KEY=<relay owner/maintainer key>

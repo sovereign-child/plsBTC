@@ -3,7 +3,7 @@ import type { DeployFunction } from "hardhat-deploy/types"
 
 // Disable optimistic minting at launch.
 //
-// pBTC launches with the optimistic-minting path OFF: minting must require a
+// plsBTC launches with the optimistic-minting path OFF: minting must require a
 // full on-chain SPV proof, with no minter/guardian trust assumption on day one
 // (see docs/SECURITY-ROADMAP.md §3 Layer 1). TBTCVault inherits
 // TBTCOptimisticMinting, whose `isOptimisticMintingPaused` defaults to false and
