@@ -112,7 +112,13 @@ Then walk through `TESTNET.md` "What to Test".
 ```bash
 bash scripts/step4-regtest-e2e.sh            # after PR #39 merges: REF=origin/main bash scripts/step4-regtest-e2e.sh
 ```
-It verifies the Bitcoin Core download (SHA256 plus ≥ 3 builder PGP signatures when gpg is present), runs PR #39's harness in an isolated
+If your network's DNS sinkholes `bitcoincore.org` (seen 2026-11-30: it resolved to the non-routable `2001:db8::/32` range), the script
+detects it and offers two options. `USE_DOH=1` resolves via DNS-over-HTTPS (TLS still verified). `BTC_FILES_DIR=<dir>` uses files you downloaded
+elsewhere. **Either way the same verification applies:** SHA256SUMS must carry ≥ 3 good signatures from *distinct* Bitcoin Core builder keys
+pinned to a `guix.sigs` commit (gpg mandatory, temporary keyring), then the tarball must match it. Negative test run: a fake release signed by
+an attacker key was rejected, with nothing extracted, while 40 real builder keys loaded.
+
+It runs PR #39's harness in an isolated
 worktree, starts bitcoind regtest + hardhat, deploys LightRelay + the SPV verifier, runs the driver, prints `STEP 4: PASS/FAIL`, and always
 cleans up. Logs: `~/.cache/plsbtc-step4/logs`.
 
