@@ -19,6 +19,10 @@ pub struct Config {
     pub include_unconfirmed: bool,
     /// Allowed shortfall in basis points before declaring undercollateralization (0 = strict).
     pub tolerance_bps: u32,
+    /// Refuse to audit unless the token's `symbol()` equals this (None = skip check).
+    pub expect_symbol: Option<String>,
+    /// Refuse to audit unless the RPC's chain id equals this (None = skip check).
+    pub expect_chain_id: Option<u64>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -79,7 +83,27 @@ pub fn run(t: &dyn Transport, cfg: &Config) -> Result<Report> {
         return Err("at least one --esplora source is required".into());
     }
     let chain_id = evm::chain_id(t, &cfg.evm_rpc)?;
+    if let Some(want) = cfg.expect_chain_id {
+        if want != chain_id {
+            return Err(format!(
+                "RPC is chain {chain_id}, expected {want}: wrong network?"
+            ));
+        }
+    }
     let block = evm::block_number(t, &cfg.evm_rpc)?;
+    // Misconfiguration guards: an audit of the wrong thing must fail loudly, never report "backed".
+    evm::require_code(t, &cfg.evm_rpc, &cfg.token, block)?;
+    if let Some(bridge) = &cfg.bridge {
+        evm::require_code(t, &cfg.evm_rpc, bridge, block)?;
+    }
+    if let Some(want) = &cfg.expect_symbol {
+        let got = evm::symbol(t, &cfg.evm_rpc, &cfg.token, block)?;
+        if &got != want {
+            return Err(format!(
+                "token symbol is '{got}', expected '{want}': wrong token?"
+            ));
+        }
+    }
     let supply = evm::total_supply(t, &cfg.evm_rpc, &cfg.token, block)?;
 
     let mut wallets = cfg.wallets.clone();

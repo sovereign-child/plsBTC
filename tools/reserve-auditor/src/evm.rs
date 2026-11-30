@@ -4,7 +4,9 @@ use crate::http::{Result, Transport};
 use serde_json::{json, Value};
 
 /// keccak256("totalSupply()")[..4]
-const TOTAL_SUPPLY: &str = "0x18160ddd";
+pub const TOTAL_SUPPLY: &str = "0x18160ddd";
+/// keccak256("symbol()")[..4]
+pub const SYMBOL: &str = "0x95d89b41";
 /// keccak256("NewWalletRegistered(bytes32,bytes20)"), both arguments indexed.
 pub const NEW_WALLET_TOPIC: &str =
     "0x2dbb47dce81d6b11cca1f1e3b10143d6f7e1e7e92d2dd9aacbb1f875379d308e";
@@ -42,15 +44,72 @@ pub fn chain_id(t: &dyn Transport, url: &str) -> Result<u64> {
     Ok(parse_u128_hex(v.as_str().ok_or("eth_chainId: not a string")?)? as u64)
 }
 
-/// `totalSupply()` of the token at `block` (hex block number), in base units (18 decimals).
-pub fn total_supply(t: &dyn Transport, url: &str, token: &str, block: u64) -> Result<u128> {
+fn call(t: &dyn Transport, url: &str, to: &str, data: &str, block: u64) -> Result<String> {
     let v = rpc(
         t,
         url,
         "eth_call",
-        json!([{"to": token, "data": TOTAL_SUPPLY}, format!("0x{block:x}")]),
+        json!([{"to": to, "data": data}, format!("0x{block:x}")]),
     )?;
-    parse_u128_hex(v.as_str().ok_or("eth_call: not a string")?)
+    let out = v.as_str().ok_or("eth_call: not a string")?.to_string();
+    // An empty return means "no contract here" or "no such function". Never read it as zero.
+    if out.trim_start_matches("0x").is_empty() {
+        return Err(format!(
+            "eth_call {data} on {to} returned no data: wrong address or wrong network?"
+        ));
+    }
+    Ok(out)
+}
+
+/// Bytecode at `addr`. Errors if empty: auditing a non-contract must never look "backed".
+pub fn require_code(t: &dyn Transport, url: &str, addr: &str, block: u64) -> Result<()> {
+    let v = rpc(t, url, "eth_getCode", json!([addr, format!("0x{block:x}")]))?;
+    let code = v.as_str().ok_or("eth_getCode: not a string")?;
+    if code.trim_start_matches("0x").is_empty() {
+        return Err(format!(
+            "no contract code at {addr} on this chain: wrong address or wrong network?"
+        ));
+    }
+    Ok(())
+}
+
+/// `totalSupply()` of the token at `block`, in base units (18 decimals).
+pub fn total_supply(t: &dyn Transport, url: &str, token: &str, block: u64) -> Result<u128> {
+    parse_u128_hex(&call(t, url, token, TOTAL_SUPPLY, block)?)
+}
+
+/// `symbol()` of the token, ABI `string` (with a bytes32 fallback for legacy tokens).
+pub fn symbol(t: &dyn Transport, url: &str, token: &str, block: u64) -> Result<String> {
+    decode_string(&call(t, url, token, SYMBOL, block)?)
+}
+
+fn decode_string(hex_out: &str) -> Result<String> {
+    let raw = hex::decode(hex_out.trim_start_matches("0x")).map_err(|e| format!("bad hex: {e}"))?;
+    if raw.len() == 32 {
+        // legacy bytes32 symbol
+        let end = raw.iter().position(|b| *b == 0).unwrap_or(32);
+        return String::from_utf8(raw[..end].to_vec()).map_err(|e| format!("symbol utf8: {e}"));
+    }
+    if raw.len() < 64 {
+        return Err("string return too short".into());
+    }
+    let word = |i: usize| -> Result<usize> {
+        let w = &raw[i..i + 32];
+        if w[..24].iter().any(|b| *b != 0) {
+            return Err("string offset/length too large".into());
+        }
+        Ok(u64::from_be_bytes(w[24..].try_into().unwrap()) as usize)
+    };
+    let off = word(0)?;
+    if off + 32 > raw.len() {
+        return Err("string offset out of range".into());
+    }
+    let len = word(off)?;
+    let start = off + 32;
+    if start + len > raw.len() {
+        return Err("string length out of range".into());
+    }
+    String::from_utf8(raw[start..start + len].to_vec()).map_err(|e| format!("symbol utf8: {e}"))
 }
 
 /// Discover wallet public key hashes from `NewWalletRegistered` events, in chunks of `chunk` blocks.
@@ -96,6 +155,15 @@ pub fn discover_wallets(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn decodes_abi_string_and_bytes32_symbols() {
+        let enc = "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006706c734254430000000000000000000000000000000000000000000000000000";
+        assert_eq!(decode_string(enc).unwrap(), "plsBTC");
+        let b32 = format!("0x{}{}", hex::encode("MKR"), "0".repeat(58));
+        assert_eq!(decode_string(&b32).unwrap(), "MKR");
+        assert!(decode_string("0x1234").is_err());
+    }
 
     #[test]
     fn parses_hex_quantities() {
