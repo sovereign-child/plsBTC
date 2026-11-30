@@ -40,6 +40,12 @@ struct Cli {
     /// Print the full JSON report
     #[arg(long)]
     json: bool,
+    /// Expected token symbol; refuse to audit anything else. Pass an empty string to disable.
+    #[arg(long, env = "PLSBTC_EXPECT_SYMBOL", default_value = "plsBTC")]
+    expect_symbol: String,
+    /// Expected EVM chain id (369 PulseChain, 943 PulseChain testnet v4)
+    #[arg(long, env = "PLSBTC_EXPECT_CHAIN_ID")]
+    expect_chain_id: Option<u64>,
     /// HTTP timeout in seconds
     #[arg(long, default_value_t = 30)]
     timeout: u64,
@@ -102,5 +108,7 @@ fn build_config(cli: &Cli) -> Result<audit::Config, String> {
         network: btc::parse_network(&cli.network)?,
         include_unconfirmed: cli.include_unconfirmed,
         tolerance_bps: cli.tolerance_bps,
+        expect_symbol: (!cli.expect_symbol.is_empty()).then(|| cli.expect_symbol.clone()),
+        expect_chain_id: cli.expect_chain_id,
     })
 }

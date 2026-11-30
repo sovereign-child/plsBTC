@@ -32,6 +32,20 @@ All flags also read from env (`PLSBTC_EVM_RPC`, `PLSBTC_TOKEN_ADDRESS`, `PLSBTC_
 | 2 | **Undercollateralized** | page immediately. Candidate trigger for the mint-path pause |
 | 3 | **Inconclusive:** sources disagree, or supply > 0 with no wallets | page. Never treat as backed |
 
+## Misconfiguration guards (fail loudly, never "backed")
+
+Added after test-plan Step 2 (2026-11-30). **Before the fix**, auditing an address with no contract returned **BACKED, exit 0**: the empty
+`eth_call` was read as "supply = 0". Now each of these is an error (exit 1):
+
+| Guard | Catches |
+|---|---|
+| Contract code must exist at `--token` (and `--bridge`) | Typos, an undeployed address, the wrong network |
+| An empty `eth_call` return is an error, not zero | Same, plus a non-ERC-20 address |
+| `symbol()` must equal `--expect-symbol` (default `plsBTC`, `""` disables) | Pointing at the wrong token (e.g. PulseChain's `pBTC`) |
+| `--expect-chain-id` (369 mainnet, 943 testnet v4) | An RPC URL for the wrong chain |
+
+Always pass `--expect-chain-id` in scheduled runs.
+
 ## How it works
 
 1. Reads `totalSupply()` from the token at the current PulseChain block (raw JSON-RPC).
@@ -53,7 +67,7 @@ All flags also read from env (`PLSBTC_EVM_RPC`, `PLSBTC_TOKEN_ADDRESS`, `PLSBTC_
 
 ## Tests
 
-`cargo test`: 13 tests, including BIP-173 address vectors, rounding against the bridge, a one-satoshi shortfall positive control, unconfirmed
+`cargo test`: 20 tests, including the misconfiguration guards above (each mutation-tested in isolation), BIP-173 address vectors, rounding against the bridge, a one-satoshi shortfall positive control, unconfirmed
 handling, and **disagreeing sources ⇒ Inconclusive (never Backed)**, all against a fake network. A mutation check (forcing the verdict to Backed)
 makes the shortfall tests fail.
 
