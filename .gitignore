@@ -16,3 +16,8 @@ CLAUDE.md
 
 # Bridge API persistent state
 apps/plsbtc-bridge-api/data/
+
+# Any other local env variants (examples stay tracked)
+.env.*
+!.env*.example
+!.env.template
