@@ -46,19 +46,38 @@ This is the single ordered path from "unit tests pass" to "open to testers". It 
 | Relay maintainer | `cd apps/plsbtc-relay-maintainer && npm run typecheck && npm test` | All non-live tests pass |
 | Bridge API | `cd apps/plsbtc-bridge-api && npm run typecheck && npm run build` | Clean |
 | Portal | `cd apps/plsbtc-portal && npm run build` | Builds; assets resolve |
-| Reserve auditor | `cd tools/reserve-auditor && cargo test --locked` | 13 pass |
+| Reserve auditor | `cd tools/reserve-auditor && cargo test --locked` | 20 pass |
 | Contracts (token, vault, bridge subsets) | `cd solidity && npx hardhat test test/bridge/VendingMachine.test.ts test/vault/TBTCVault.test.ts` | Known: 1 pre-existing failure (`Not owner`, deploy script 27). Anything new = stop |
 
 **Stop if:** any new failure, or a test that passes when its positive control is reverted.
 
 ## Step 2: Live read-only checks (public networks, no keys)
 
-- **Bitcoin header/PoW logic against real testnet headers:** the relay maintainer's live tests (Level 2 in `system-tests/regtest/RUNBOOK.md`).
-  These exercise the retarget and difficulty math that regtest can't.
-- **Auditor pipeline:** run against Bitcoin testnet Esplora endpoints (`https://blockstream.info/testnet/api`, `https://mempool.space/testnet/api`)
-  and PulseChain testnet RPC. Before deployment it should be **Inconclusive** (no wallets) or error cleanly. That's expected.
+**Use Bitcoin testnet4 or signet, not testnet3.** On 2026-11-30, Blockstream's testnet3 index was **~25.5 h stale** (502 errors, and its tip matched
+mempool.space's block from a day earlier), while both providers agreed exactly on testnet4 and signet. Bitcoin is also retiring testnet3.
 
-**Pass:** every header satisfies its own PoW target, and the auditor reaches both providers and agrees on the tip. **Stop if:** sources disagree persistently, or PoW checks fail.
+- **Bitcoin header/PoW logic against real headers** (relay maintainer live tests), on **both** providers:
+  ```bash
+  cd apps/plsbtc-relay-maintainer
+  for base in https://mempool.space/testnet4/api https://blockstream.info/testnet4/api \
+              https://mempool.space/signet/api   https://blockstream.info/signet/api; do
+    NODE_OPTIONS="--dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=2000" \
+    RUN_BTC_INTEGRATION=1 BTC_ESPLORA_URL=$base npm test
+  done
+  ```
+  The `NODE_OPTIONS` line is needed **on WSL**. It has no IPv6 route, and Node's connection fallback times out (`ENETUNREACH`/`ETIMEDOUT` to Blockstream) even though `curl` works.
+- **Auditor misconfiguration checks** (no deployment needed). Each must **error (exit 1)**, never report Backed:
+  ```bash
+  A=tools/reserve-auditor/target/release/plsbtc-reserve-auditor
+  $A --evm-rpc https://rpc.v4.testnet.pulsechain.com --expect-chain-id 943 --token 0x000000000000000000000000000000000000dEaD \
+     --esplora https://mempool.space/testnet4/api,https://blockstream.info/testnet4/api --network testnet   # no code → error
+  $A --evm-rpc https://rpc.pulsechain.com --expect-chain-id 369 --token 0x5228a22e72ccc52d415ecfd199f99d0665e7733b \
+     --esplora https://mempool.space/api                                                                  # wrong token → error
+  $A --evm-rpc https://rpc.pulsechain.com --expect-chain-id 943 --token 0x5228a22e72ccc52d415ecfd199f99d0665e7733b \
+     --esplora https://mempool.space/api                                                                  # wrong chain → error
+  ```
+
+**Pass:** 22/22 relay tests on every provider and network listed, and all three auditor cases exit 1. **Stop if:** PoW checks fail, providers disagree persistently on testnet4/signet, or the auditor ever reports Backed for a misconfiguration.
 
 ## Step 3: Local mock stack (no chain)
 
@@ -101,7 +120,7 @@ credited, **plsBTC** is minted. Then run the **reserve auditor on regtest** (`--
 ## Step 7: Bitcoin testnet deposit → mint (signer M3)
 
 Tiny faucet amounts only. Then flip off demo mode **only after this step passes end to end and the custody disclosure is live**.
-- Schedule the auditor (e.g. every 10 minutes) against testnet with `--bridge` + deployment block, two Esplora sources, alerts on exit 2/3.
+- Schedule the auditor (e.g. every 10 minutes) against **testnet4** (`https://mempool.space/testnet4/api,https://blockstream.info/testnet4/api`) with `--bridge` + deployment block, `--expect-chain-id 943`, alerts on exit 1 (persistent), 2 and 3.
 - Confirm the minted plsBTC equals the deposited sats minus fees, × 10¹⁰.
 
 **Pass:** the deposit is minted, the auditor shows Backed with real wallets, alerts are wired (test them by temporarily adding a fake wallet → exit 2 → alert fires).
@@ -133,4 +152,5 @@ Custody disclosure ("centralized testnet custody"), small caps, monitoring on, f
 
 | Date | Step | Commit | Command | Result | Notes |
 |---|---|---|---|---|---|
-| 2026-11-30 | 1 | a85f9d1a (branch feat/reserve-auditor) | Step 1 table, Node v24.15.0 | **PASS**: relay typecheck OK + 20 pass / 2 skipped (live); bridge-api typecheck+build OK; portal build OK; auditor 13/13; contracts 76 passing / 1 failing | The 1 failure is the known pre-existing `Not owner` (deploy script 27). PR #39 adds 7 more relay tests once merged |
+| 2026-11-30 | 2 | ab51ccab | Step 2 commands | **PASS after fix**: relay live tests 22/22 on testnet4 + signet × mempool.space + Blockstream. Auditor misconfiguration cases all exit 1 | **Found and fixed a real auditor bug**: a no-code token address returned BACKED/exit 0 (empty `eth_call` read as supply 0). Added guards + 7 tests, mutation-tested. Also found Blockstream testnet3 ~25.5 h stale → plan now uses testnet4/signet. WSL needs `NODE_OPTIONS` ipv4first |
+| 2026-11-30 | 1 | a85f9d1a | Step 1 table, Node v24.15.0 | **PASS**: relay typecheck OK + 20 pass / 2 skipped (live); bridge-api typecheck+build OK; portal build OK; auditor 13/13; contracts 76 passing / 1 failing | The 1 failure is the known pre-existing `Not owner` (deploy script 27). PR #39 adds 7 more relay tests once merged |
