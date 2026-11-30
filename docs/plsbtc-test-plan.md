@@ -81,10 +81,30 @@ mempool.space's block from a day earlier), while both providers agreed exactly o
 
 ## Step 3: Local mock stack (no chain)
 
-`./testnet-start.sh` (or `testnet-instant.sh`) in **mock** mode, then walk through `TESTNET.md` "What to Test": connect wallet, simulated deposit,
-simulated redemption, dashboard, transparency page.
+Either `./testnet-start.sh` (Docker), or **natively without Docker** (what was run on 2026-11-30):
+```bash
+# bridge API in mock mode (state in a throwaway file)
+cd apps/plsbtc-bridge-api && npm run build && npm run test:unit && npm run test:contract
+PORT=3007 BRIDGE_API_MODE=mock STORE_FILE_PATH=/tmp/plsbtc-state.json node dist/index.js &
+# portal wired to it, demo mode is the default (VITE_LIVE_BRIDGE unset)
+cd ../plsbtc-portal && VITE_BRIDGE_API_URL=http://localhost:3007 VITE_PULSECHAIN_CHAIN_ID=943 npm run build && npx vite preview --port 4173 &
+# open http://localhost:4173 in a Windows browser (WSL2 forwards localhost)
+```
+Then walk through `TESTNET.md` "What to Test".
 
-**Pass:** the demo banner is visible, simulated flows complete, the transparency page shows the token name **plsBTC**, health endpoints are green. **Stop if:** any real deposit address appears.
+**Checks (each one was run):**
+- [x] `/health` reports `mode: mock`, and `mintingAllowed: false` with 0 guardians.
+- [x] **Must fail:** a deposit with no active guardian is refused (`guardian_quorum_unmet`). An invalid payload returns HTTP 400.
+- [x] After a heartbeat, the deposit returns `DEMO-DO-NOT-SEND-…`. **Never a real-looking BTC address.**
+- [x] Deposit lifecycle: confirming 1→6 → `minted`. Redemption: initialized → pending_wallet → btc_broadcast → `completed`.
+- [x] `/metrics` exposes `plsbtc_*` series, including the refused deposit as a failure.
+- [x] Portal: title "plsBTC Portal", demo banner ("Simulated testnet demo… Do not send BTC") in the bundle, wired to the API, **0 stray `pBTC` strings**, CORS preflight OK.
+- [x] **Must fail:** the API refuses to start in a non-mock mode without `GUARDIAN_KEYS` (fail-closed).
+- [ ] Docker-only extras (Prometheus/Grafana/monitor, guardian-heartbeat sidecar): run with `testnet-start.sh` once Docker Desktop's WSL integration is enabled.
+- [ ] Human visual walkthrough in a browser, including wallet connect.
+
+**Pass:** all of the above. **Stop if:** any real deposit address appears, or minting works without guardian quorum.
+**Note for Step 6:** `CORS_ORIGIN=*` reflects any origin. Set it to the portal's real domain on the testnet deployment.
 
 ## Step 4: Local regtest SPV end-to-end
 
@@ -152,5 +172,6 @@ Custody disclosure ("centralized testnet custody"), small caps, monitoring on, f
 
 | Date | Step | Commit | Command | Result | Notes |
 |---|---|---|---|---|---|
+| 2026-11-30 | 3 | 9512a956 | Step 3 native (no Docker) | **PASS** (core stack): bridge-api contract smoke + 9 unit tests; live mock API gates, deposit→minted and redemption→completed lifecycles, metrics, portal build/serve/CORS, fail-closed startup | Docker-only monitoring extras and the human browser walkthrough are still open. Recommend restricting `CORS_ORIGIN` at Step 6 |
 | 2026-11-30 | 2 | ab51ccab | Step 2 commands | **PASS after fix**: relay live tests 22/22 on testnet4 + signet × mempool.space + Blockstream. Auditor misconfiguration cases all exit 1 | **Found and fixed a real auditor bug**: a no-code token address returned BACKED/exit 0 (empty `eth_call` read as supply 0). Added guards + 7 tests, mutation-tested. Also found Blockstream testnet3 ~25.5 h stale → plan now uses testnet4/signet. WSL needs `NODE_OPTIONS` ipv4first |
 | 2026-11-30 | 1 | a85f9d1a | Step 1 table, Node v24.15.0 | **PASS**: relay typecheck OK + 20 pass / 2 skipped (live); bridge-api typecheck+build OK; portal build OK; auditor 13/13; contracts 76 passing / 1 failing | The 1 failure is the known pre-existing `Not owner` (deploy script 27). PR #39 adds 7 more relay tests once merged |
