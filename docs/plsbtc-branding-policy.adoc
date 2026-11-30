@@ -8,8 +8,10 @@ It has no BTC backing on PulseChain, its mint authority (`0x3423Fb35…7ddb`, an
 (`0xD3b7e49a…179bE`) can move holders' tokens. On PulseChain the `p` prefix also conventionally marks unbacked fork copies (pDAI and others).
 This project has *no* association with that token. Do not reintroduce `pBTC`, or tickers containing it (e.g. `tpBTC`), anywhere user-facing.
 
-*Open decision:* the token contract still deploys as `"tBTC v2" / "tBTC"`. Under the transparency rules below, the UI must show the on-chain
-value. Either change the contract metadata to `plsBTC` before mainnet (preferred: UI and chain match), or show `tBTC` wherever users verify contracts.
+*Contract metadata (decided 2026-11-29):* the token contract now deploys as `"plsBTC" / "plsBTC"` (`solidity/contracts/token/TBTC.sol`),
+so the UI brand and on-chain metadata match. The underlying infrastructure is still Threshold's tBTC v2 design, and that stays visible on audit,
+security and developer pages. Existing testnet deployments still carry the old `tBTC v2 / tBTC` metadata and must be redeployed. The EIP-2612 permit
+domain separator changes with the name, so permit signatures from old deployments don't carry over.
 
 
 Use `plsBTC` as the product and user-facing brand.
