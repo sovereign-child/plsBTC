@@ -108,6 +108,16 @@ Then walk through `TESTNET.md` "What to Test".
 
 ## Step 4: Local regtest SPV end-to-end
 
+**One command** (run in your own terminal; it downloads and verifies Bitcoin Core, so it needs normal internet access):
+```bash
+bash scripts/step4-regtest-e2e.sh            # after PR #39 merges: REF=origin/main bash scripts/step4-regtest-e2e.sh
+```
+It verifies the Bitcoin Core download (SHA256 plus ≥ 3 builder PGP signatures when gpg is present), runs PR #39's harness in an isolated
+worktree, starts bitcoind regtest + hardhat, deploys LightRelay + the SPV verifier, runs the driver, prints `STEP 4: PASS/FAIL`, and always
+cleans up. Logs: `~/.cache/plsbtc-step4/logs`.
+
+Manual equivalent:
+
 Follow `system-tests/regtest/RUNBOOK.md` Level 3: Bitcoin Core regtest, local hardhat node, deploy relay, genesis, inclusion proof
 (or run `.github/workflows/plsbtc-e2e.yml` locally).
 
