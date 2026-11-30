@@ -71,5 +71,6 @@ Always pass `--expect-chain-id` in scheduled runs.
 handling, and **disagreeing sources ⇒ Inconclusive (never Backed)**, all against a fake network. A mutation check (forcing the verdict to Backed)
 makes the shortfall tests fail.
 
-Live smoke test (2026-11-30), against PulseChain's unrelated `pBTC` fork copy with an empty wallet: `UNDERCOLLATERALIZED`, exit 2. Both Esplora
+Live smoke test (2026-11-30), against PulseChain's unrelated `pBTC` fork copy with an empty wallet: `UNDERCOLLATERALIZED`, exit 2.
+That run predates the symbol guard. Reproduce it with `--expect-symbol pBTC`. Both Esplora
 providers agreed on the tip (978,168). This exercises the pipeline only. It makes no claim about pNetwork's reserves.
